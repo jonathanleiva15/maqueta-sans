@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>Maqueta Sans</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FUENTES*/
+:root{color-scheme:light dark;--mesa:light-dark(#0d6a4a,#0b4532);--raya:rgb(255 255 255/.09);--bg:light-dark(#fff,#111513);--bg2:light-dark(#eef2ef,#181e1b);--ink:light-dark(#14201b,#ecf1ee);--d:light-dark(#52605a,#9caaa3);--l:light-dark(#cfd8d3,#303a35);--corte:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Chivo,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,pre,dl,dd,ul{margin:0}
+h1{font-size:clamp(36px,4.2vw,54px);line-height:1.03;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,3.2vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+pre,code,textarea{font-family:"Chivo Mono",ui-monospace,Consolas,monospace;font-variant-ligatures:none}
+:focus-visible{outline:3px solid var(--corte);outline-offset:2px;box-shadow:0 0 0 2px #14201b}
+.banda{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.w{max-width:1240px;margin-inline:auto}
+.gris{background:var(--bg2)}
+.mesa{overflow-x:clip;background:var(--mesa);color:#fff;background-image:linear-gradient(var(--raya) 1px,transparent 1px),linear-gradient(90deg,var(--raya) 1px,transparent 1px),linear-gradient(var(--raya) 1px,transparent 1px),linear-gradient(90deg,var(--raya) 1px,transparent 1px);background-size:40px 40px,40px 40px,200px 200px,200px 200px;background-position:50% 0}
+.sub{margin-top:12px;color:var(--d)}.mesa .sub{color:rgb(255 255 255/.86)}
+
+header{position:sticky;top:0;z-index:9;background:var(--mesa);color:#fff;padding:10px max(5vw,16px)}
+header>div{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.marca{font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;justify-self:start;padding-block:8px}
+.ir{justify-self:end;display:flex;gap:20px;font-size:16px}.ir a{padding-block:10px}
+nav.f{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgb(0 0 0/.24)}
+nav.f button{border:0;background:none;color:#fff;min-width:88px}
+nav.f button[aria-pressed=true]{background:#fff;color:#14201b}
+nav.f button:not([aria-pressed=true]):hover{background:rgb(255 255 255/.14)}
+
+button{font:600 16px/1.2 Chivo,system-ui,sans-serif;color:inherit;min-height:44px;padding:0 18px;border:1px solid var(--l);border-radius:22px;background:var(--bg);cursor:pointer;transition:background .15s,transform .1s}
+button:hover{background:var(--bg2)}button:active{transform:scale(.97)}
+.gris button:hover{background:var(--l)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.p{background:var(--corte);color:#14201b;border-color:var(--corte)}button.p:hover{background:#ffe066}
+[hidden]{display:none!important}
+
+/* portada: la hoja sobre la mesa de corte */
+.hero{padding-block:clamp(24px,3.4vw,44px) clamp(36px,4.5vw,64px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(760px,calc(100svh - 72px - clamp(24px,3.4vw,44px) - clamp(36px,4.5vw,64px)))}
+.hero .t{display:grid;gap:18px;justify-items:start}
+.marco{container-type:inline-size;display:grid;justify-items:end}
+.regla{--u:max(10px,round(down,min(100cqi/(var(--w) + 2*var(--ph) + 4.6),(100svh - 210px)/(var(--n)*var(--r) + 2*var(--pv) + 2)),1px));font-size:var(--u);width:calc((var(--w) + 2*var(--ph))*1em);position:relative;margin:26px 2.4em 0 32px}
+.cotas{position:absolute;bottom:100%;left:calc(var(--ph)*1em);width:calc(var(--w)*1em);height:26px;background:repeating-linear-gradient(90deg,rgb(255 255 255/.75) 0 1px,transparent 1px 25%) 0 100%/100% 12px no-repeat,repeating-linear-gradient(90deg,rgb(255 255 255/.5) 0 1px,transparent 1px 2.5%) 0 100%/100% 6px no-repeat}
+.cotas i{position:absolute;bottom:12px;transform:translateX(-50%);font:400 13px/1 "Chivo Mono",monospace;font-style:normal}
+.filas{position:absolute;right:100%;top:calc(var(--pv)*1em);width:32px}
+.filas i{display:grid;place-items:center end;padding-right:10px;height:calc(var(--r)*1em);font-style:normal;color:rgb(255 255 255/.8)}
+.filas i span{font:400 13px/1 "Chivo Mono",monospace}
+.filas i.on{color:#fff}.filas i.on span{font-weight:700}
+.hoja{background:var(--papel);border-radius:6px;padding:calc(var(--pv)*1em) calc(var(--ph)*1em);box-shadow:0 2px 0 rgb(0 0 0/.18),0 18px 34px -12px rgb(0 0 0/.42)}
+.capas{position:relative;height:calc(var(--n)*var(--r)*1em);cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.capas pre{position:absolute;inset:0;white-space:pre;overflow:hidden}
+.capas .crudo{font-size:.86em;padding-left:calc((1.25 - var(--ph))*1em);line-height:calc(var(--u)*var(--r));color:#14201b;clip-path:inset(calc(var(--y)*var(--r)*var(--u)) 0 0 0)}
+.capas .dib{line-height:calc(var(--r)*1em);font-size:var(--u);color:#0176d3;clip-path:inset(-1em -1em calc((var(--n) - var(--y))*var(--r)*1em) -1em)}
+.corte{position:absolute;left:-1.2em;right:-2em;top:calc(var(--y)*var(--r)*1em);height:0;margin-top:-1.5px;border-top:3px solid var(--corte);filter:drop-shadow(0 1px 1px rgb(0 0 0/.4))}
+.mango{position:absolute;right:-6px;top:-23.5px;width:36px;height:44px;border-radius:8px;background:var(--corte);display:grid;place-items:center;cursor:ns-resize;touch-action:none;transition:transform .15s}
+.mango:hover{transform:scale(1.07)}.mango svg{width:18px;height:26px;fill:none;stroke:#14201b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* prueba */
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prueba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:16px 28px;margin-top:28px;align-items:start}
+.prueba>div{display:grid;gap:14px}
+textarea{display:block;width:100%;height:27em;padding:16px;border:1px solid var(--l);border-radius:8px;background:var(--bg);color:inherit;font-size:16px;line-height:1.6;white-space:pre;overflow:auto;resize:vertical}
+.sale{container-type:inline-size;overflow-x:auto;border-radius:8px;border:1px solid var(--l);background:var(--papel)}
+.sale pre{margin-inline:auto;font-size:clamp(12px,round(down,100cqi/(var(--w) + 2*var(--ph)),1px),18px);width:calc((var(--w) + 2*var(--ph))*1em);min-height:18em;padding:calc(var(--pv)*1em) calc(var(--ph)*1em);white-space:pre;overflow:hidden;line-height:normal;letter-spacing:0}
+.edi pre{font-feature-settings:"ss01"}
+.sale pre.crudo{font:16px/1.6 "Chivo Mono",ui-monospace,monospace!important;color:#14201b!important;width:auto;padding:16px;overflow-x:auto}
+.osc pre.crudo{color:#ecf1ee!important}
+.color{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:16px;cursor:pointer}
+input[type=color]{width:44px;height:44px;padding:4px;border:1px solid var(--l);border-radius:22px;background:var(--bg);cursor:pointer}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:18px}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-moz-color-swatch{border:0;border-radius:18px}
+
+/* diccionario */
+.dic{margin-top:28px;border-top:1px solid var(--l)}
+.dic button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:8px 28px;align-items:center;width:100%;min-height:0;padding:12px 0;border:0;border-bottom:1px solid var(--l);border-radius:0;background:none;text-align:left;font-weight:400}
+.dic button:hover{background:var(--bg)}.dic button:active{transform:none}
+.dic code{font-size:16px;line-height:1.5;padding-left:12px;overflow-wrap:anywhere}
+.dic .v{container-type:inline-size;display:block;overflow:hidden;border-radius:6px;background:var(--papel)}
+.dic .v span{display:block;white-space:pre;overflow:hidden;color:#0176d3;line-height:normal;font-size:clamp(6px,round(down,100cqi/(var(--w) + 2*var(--ph)),.25px),18px);width:calc((var(--w) + 2*var(--ph))*1em);margin-inline:auto;padding:calc(var(--pd)*1em) calc(var(--ph)*1em)}
+
+/* familia */
+.letras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:44px;position:relative}
+.letras::before,.letras::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;border-top:1px dashed rgb(255 255 255/.55);z-index:0}
+.letras::before{top:0}.letras::after{top:190px}
+.letras>div{display:grid;gap:22px;justify-items:start;z-index:1}
+.una{position:relative;width:190px;height:190px}
+.una span{position:absolute;overflow:hidden;white-space:pre;line-height:normal;color:#0176d3}
+.una b{position:absolute;display:block;font-weight:400;left:0;top:0;white-space:pre}
+.letras dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:baseline;width:100%}
+.letras dt{grid-column:2;grid-row:auto;color:rgb(255 255 255/.86)}.letras dd{grid-column:1;font-weight:800;font-size:26px;line-height:1.35;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.letras dl div{display:contents}
+
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.dos>div{display:grid;gap:18px}
+ul{padding-left:1.1em;display:grid;gap:10px}li::marker{color:var(--d)}
+.cod{position:relative;border-radius:8px;background:light-dark(#14201b,#0a0e0c);color:#ecf1ee}
+.cod pre{padding:20px;overflow-x:auto;font-size:15px;line-height:1.6;white-space:pre}
+.cod button{position:absolute;top:10px;right:10px;background:#2a3832;border-color:#475a51;color:#fff}.cod button:hover{background:#3a4c44}
+li code,p code{font-size:.92em}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--l);color:var(--d);font-size:15px}footer p{max-width:none}
+
+@media(max-width:1000px){
+.hero .w{grid-template-columns:minmax(0,1fr);min-height:0}.marco{justify-items:center}
+.regla{--u:max(6.5px,round(down,min(100cqi/(var(--w) + 2*var(--ph) + 5.4),18px),.5px))}
+.hero h1 br{display:none}
+}
+@media(max-width:820px){.prueba,.dos{grid-template-columns:minmax(0,1fr)}textarea{height:17em}.dic button{grid-template-columns:minmax(0,1fr)}.dic code{padding-left:0}}
+@media(max-width:700px){
+.ir{display:none}header{position:static;display:contents}header>div{display:contents}
+.marca{display:block;justify-self:stretch;background:var(--mesa);color:#fff;padding:14px max(5vw,16px) 4px}
+nav.f{position:sticky;top:0;z-index:9;background:var(--mesa);border-radius:0;padding:8px max(5vw,16px)}nav.f button{flex:1;min-width:0;background:rgb(0 0 0/.24)}
+.regla{margin:26px 26px 0 24px}.regla{--u:max(5.5px,round(down,100cqi/(var(--w) + 2*var(--ph) + 8.5),.25px))}
+.filas{width:24px}.filas i{padding-right:6px}.filas i span{font-size:11px}.corte{left:-4px;right:-22px}.mango{right:-4px}
+.letras{grid-template-columns:minmax(0,1fr);gap:40px}.letras::before,.letras::after{display:none}.una{width:150px;height:150px}.una span{transform:scale(.79);transform-origin:0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div><a class="marca" href="#arriba">Maqueta Sans</a>
+<nav class="f" id="fam" aria-label="Fuente"><button data-v="p">Pantalla</button><button data-v="s">Chat</button><button data-v="f">Flow</button></nav>
+<div class="ir"><a href="#prueba">Probala</a><a href="#usala">Usala</a></div></div></header>
+<main>
+<section class="mesa banda hero" id="arriba"><div class="w">
+<div class="t"><h1>Escribís texto.<br> La fuente dibuja <span id="que">la pantalla</span>.</h1>
+<p class="sub">Tres fuentes que arman pantallas de Salesforce, mensajes de chat y flows. La hoja es texto de punta a punta: arrastrá la línea amarilla y mirá cómo cambia cada renglón.</p>
+<button class="p" id="baja">Escribir mi texto</button></div>
+<div class="marco"><div class="regla" id="regla"><div class="cotas" id="cotas" aria-hidden="true"></div><div class="filas" id="filas" aria-hidden="true"></div>
+<div class="hoja"><div class="capas" id="capas"><pre class="crudo" id="h-crudo" aria-hidden="true"></pre><pre class="dib" id="h-dib"></pre>
+<div class="corte"><div class="mango" id="mango" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Renglones dibujados" aria-valuemin="0"><svg viewBox="0 0 18 26" aria-hidden="true"><path d="M4 8l5-5 5 5M4 18l5 5 5-5"/></svg></div></div>
+</div></div></div></div>
+</div></section>
+
+<section class="banda" id="prueba"><div class="w"><h2>Probala con tu texto</h2>
+<div class="prueba">
+<div><div class="fila" id="ej" role="group" aria-label="Ejemplos"></div>
+<textarea id="texto" spellcheck="false" autocomplete="off" aria-label="El texto"></textarea>
+<div class="fila"><button id="arma">Ver cómo se arma</button></div></div>
+<div><div class="fila"><button id="edi" aria-pressed="false">Modo edición</button><button id="osc" aria-pressed="false">Oscuro</button><button id="saca" aria-pressed="false">Sacarle la fuente</button><label class="color" id="lcol"><input type="color" id="color" value="#0176d3">Color del cliente</label></div>
+<p class="sub" id="ajuste" role="status" style="margin:0" hidden>Ese color no se lee bien sobre la hoja, así que la página usa el más parecido que sí.</p>
+<div class="sale" id="sale" tabindex="0" role="group" aria-label="El mismo texto, con la fuente"><pre id="dib"></pre></div></div>
+</div></div></section>
+
+<section class="banda gris" id="entiende"><div class="w"><h2>Lo que entiende</h2><p class="sub" id="dic-p"></p><div class="dic" id="dic"></div></div></section>
+
+<section class="mesa banda" id="familia"><div class="w"><h2>Cada pieza es una letra</h2><p class="sub">El ícono, la flecha y el botón están adentro de la fuente, igual que la A. Por eso se agrandan sin perder nitidez.</p><div class="letras" id="letras"></div></div></section>
+
+<section class="banda" id="usala"><div class="w dos">
+<div><h2>Usala en una página</h2><p id="uso-p"></p><div class="fila" id="bajar"><button class="p" id="b1">Bajar la clara</button><button id="b2">Bajar la oscura</button></div><p class="sub" id="aviso" role="status" hidden></p><ul id="uso"></ul></div>
+<div class="cod"><button id="copia">Copiar</button><pre id="cod" tabindex="0" role="region" aria-label="Código de ejemplo"></pre></div>
+</div></section>
+
+<section class="banda gris" id="limites"><div class="w dos" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div><h2>Hasta dónde llega</h2><ul id="lim"></ul></div>
+<div><h2>Cómo lo hace</h2><p>Una fuente puede cambiar una letra por otra según lo que tiene al lado. Es lo mismo que hace una tipografía común cuando junta la f con la i.</p><p id="como"></p><p>No hay programa ni imagen de por medio. Si copiás el dibujo, sale el texto.</p></div>
+</div></section>
+</main>
+<footer><div class="w"><p>Las letras son de Inter, Lato e IBM Plex Mono, y los textos de esta página usan Chivo. Todas llevan licencia SIL Open Font License 1.1. La idea viene de <a href="https://mermaid-sans.ericclemmons.workers.dev/">Mermaid Sans</a> y la forma de mostrarla, de <a href="https://vercel.com/font">Geist</a>. Es una prueba personal, sin relación con Salesforce ni con Slack. Los nombres y los datos son inventados.</p></div></footer>
+<script>
+{
+const N=/*NUMEROS*/{};
+const F={
+p:{nom:'Maqueta Pantalla',arch:'MaquetaPantalla',que:'la pantalla',w:45,r:3,ph:0,pv:0,pd:0,papel:['#ffffff','#1b1b1d'],px:720,
+ hero:'# Cuenta: Panadería Sol [Editar] [Borrar]\n> Prospecto > Calificado > *Propuesta > Ganada\n~ *Detalles ~ Relacionado ~ Actividad\n## Datos de la cuenta\nNombre*: Panadería Sol | Teléfono: 11 5555 0101\nRubro: <Gastronomía> | Dueño: @Ana Pérez\nActiva: [x] | Acepta mails: [ ]\nCondición de pago*: | Límite de crédito:\n[Guardar] [Cancelar]',y:6,
+ dicp:'El primer signo dice qué es cada renglón, y los campos se escriben «Nombre: valor». Tocá uno para sumarlo a tu texto.',
+ dic:['# Contacto: Ana Pérez [Editar]','> Nueva > *En curso > Cerrada','~ *Detalles ~ Relacionado','## Datos de contacto','Nombre*: Ana Pérez | Teléfono: 11 5555 0101','Rubro: <Comercio> | Dueño: @Luis Gómez | Activo: [x]','|| Producto | Cantidad | Precio','| Horno a gas | 2 | $ 450.000','[Guardar] [Cancelar]'],
+ lim:['Hasta 4 campos por renglón, 8 etapas, 6 columnas de tabla y 3 botones arriba.','Las filas de una tabla llevan todas las barras, aunque una celda quede vacía.','Los campos y los botones son dibujo: no se pueden tocar.'],
+ uso:['Los botones, los vínculos y la etapa actual toman el <code>color</code> del texto.','Con <code>font-feature-settings: "ss01"</code> pasa a modo edición y marca en rojo los obligatorios vacíos.'],
+ ej:/*EJ_P*/[]},
+s:{nom:'Maqueta Chat',arch:'MaquetaChat',que:'el mensaje',w:37.5,r:1.625,ph:1.25,pv:1,pd:.35,papel:['#ffffff','#1a1d21'],px:600,
+ hero:'@Avisos de soporte | 10:42\n# :alerta: Pedido demorado\nEl pedido de *Panadería Sol* sale _mañana a la tarde_.\nLo sigue @Ana en #entregas, caso `00001234`.\n| Cliente: Panadería Sol | Prioridad: Alta\n- Avisar al cliente\n- Confirmar el *nuevo horario*\n> No puedo abrir sin el horno.\n---\n[*Tomar el caso] [Ver en Salesforce] [!Cancelar]\n~ :reloj: Enviado por el flow Avisos de entrega\n+ :ojos: 3 :check: 1 :corazon: 12',y:8,
+ dicp:'Se escribe parecido a un mensaje de Slack. Tocá un renglón para sumarlo a tu texto.',
+ dic:['@Aprobaciones | 09:15','# :fiesta: Cerramos 3 oportunidades','*Negrita*, _cursiva_ y `código`','Lo ve @Ana en #ventas','| Cliente: Obra Norte | Monto: $ 80.000 | Vence: hoy','- Confirmar el horario','> El cliente firma hoy.','[*Aprobar] [Pedir datos] [!Rechazar]','~ :reloj: Vence en 2 horas','+ :fuego: 8 :corazon: 5 :check: 2'],
+ lim:['Un texto largo no baja al renglón siguiente: hay que cortarlo a mano.','Hasta 3 campos por renglón.','Una mención es de una sola palabra, como <code>@Ana</code>.','Dibuja siete emojis: <code>:check:</code> <code>:alerta:</code> <code>:fuego:</code> <code>:ojos:</code> <code>:reloj:</code> <code>:corazon:</code> <code>:fiesta:</code>.'],
+ uso:['Los colores ya vienen en la fuente: no toma el color del texto.','Dejale algo de margen alrededor: la foto del remitente empieza en el borde.'],
+ ej:/*EJ_S*/[]},
+f:{nom:'Maqueta Flow',arch:'MaquetaFlow',que:'el flow',w:45,r:4,ph:0,pv:0,pd:0,papel:['#f3f3f3','#1b1b1d'],px:720,
+ hero:'inicio: Se crea un caso\ndecisión: ¿Es urgente?\n- Sí | No\ncorreo: Avisar al gerente | asignar: Prioridad normal\n+ | +\nactualizar: El caso\nfin',y:4,
+ dicp:'Cada paso empieza con una palabra: inicio, pantalla, buscar, crear, actualizar, borrar, decisión, asignar, bucle, acción, correo, esperar, subflow o fin. El signo - nombra los caminos, + los vuelve a juntar y un punto marca el que ya terminó. Tocá un renglón para sumarlo a tu texto.',
+ dic:['buscar: La cuenta del cliente','bucle: Por cada presupuesto','esperar: Dos días','decisión: ¿Respondió?','- Sí | No | Pidió cambios','crear: Tarea | correo: Recordar | pantalla: Editar','+ | + | +','subflow: Validar CUIT'],
+ lim:['Hasta 4 caminos por decisión, y no dibuja una decisión adentro de otra.','Entre los caminos, cada renglón lleva todas las barras, aunque un lado quede vacío.','No tiene tope de pasos.'],
+ uso:['Los colores de los pasos ya vienen en la fuente, como en Flow Builder.','Un renglón que empieza con otra palabra sale como paso gris.'],
+ ej:/*EJ_F*/[]}};
+const $=i=>document.getElementById(i),raiz=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');
+const temaOsc=()=>raiz.dataset.theme?raiz.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const texto={p:F.p.ej[0][1],s:F.s.ej[0][1],f:F.f.ej[0][1]},mio={};
+let v='p',edi=false,osc=temaOsc(),color='#0176d3',reloj=0,y=0,anima=0;
+const mil=n=>n.toLocaleString('es-AR');
+
+// portada
+const n=()=>F[v].hero.split('\n').length;
+const pon=a=>{y=Math.max(0,Math.min(n(),a));$('regla').style.setProperty('--y',y);const k=Math.round(y);[...$('filas').children].forEach((e,i)=>e.classList.toggle('on',i<k));const m=$('mango');m.setAttribute('aria-valuenow',k);m.setAttribute('aria-valuetext',k+' de '+n()+' renglones dibujados')};
+const lleva=(a,ms)=>{cancelAnimationFrame(anima);if(quieto.matches||!ms)return pon(a);const de=y,t0=performance.now();const paso=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms));pon(de+(a-de)*(1-(1-q)**3));if(q<1)anima=requestAnimationFrame(paso)};anima=requestAnimationFrame(paso)};
+const portada=()=>{const f=F[v],r=$('regla');for(const [k,x] of Object.entries({w:f.w,r:f.r,ph:f.ph,pv:f.pv,n:n(),papel:f.papel[0]}))r.style.setProperty('--'+k,x);
+$('que').textContent=f.que;$('h-crudo').textContent=$('h-dib').textContent=f.hero;$('h-dib').style.fontFamily='"'+f.nom+'"';
+$('cotas').innerHTML=[0,1,2,3,4].map(i=>'<i style="left:'+i*25+'%">'+f.px*i/4+'</i>').join('');
+$('filas').innerHTML=f.hero.split('\n').map((_,i)=>'<i><span>'+(i+1)+'</span></i>').join('');$('mango').setAttribute('aria-valuemax',n())};
+const entra=()=>{pon(0);lleva(F[v].y,1100)};
+const renglon=e=>{const c=$('capas').getBoundingClientRect();return (e.clientY-c.top)/c.height*n()};
+const agarra=e=>{if(e.button||(e.pointerType!=='mouse'&&!e.target.closest('#mango')))return;e.preventDefault();$('mango').focus({preventScroll:true});cancelAnimationFrame(anima);$('capas').setPointerCapture(e.pointerId);pon(renglon(e))};
+$('capas').addEventListener('pointerdown',agarra);
+$('capas').addEventListener('pointermove',e=>{if($('capas').hasPointerCapture(e.pointerId))pon(renglon(e))});
+$('capas').addEventListener('lostpointercapture',()=>lleva(Math.round(y),140));
+$('mango').onkeydown=e=>{const a={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1,PageDown:3,PageUp:-3,Home:-99,End:99}[e.key];if(a){e.preventDefault();lleva(Math.max(0,Math.min(n(),Math.round(y)+a)),140)}};
+$('baja').onclick=()=>{$('prueba').scrollIntoView({behavior:quieto.matches?'auto':'smooth'});$('texto').focus({preventScroll:true})};
+
+// prueba
+const t=$('texto'),p=$('dib');
+const pinta=()=>{p.textContent=t.value.normalize('NFC')};
+const marca=()=>{const m=$('mio');if(m)m.hidden=!mio[v];[...$('ej').children].forEach((b,i)=>b.setAttribute('aria-pressed',t.value===(b===m?mio[v]:F[v].ej[i][1])))};
+const anota=()=>{texto[v]=t.value;mio[v]=t.value.trim()&&!F[v].ej.some(e=>e[1]===t.value)?t.value:mio[v]};
+const frena=()=>{clearTimeout(reloj);reloj=0;t.readOnly=false;p.style.minHeight='';$('arma').textContent='Ver cómo se arma'};
+const luz=c=>c.map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+const legible=(c,o=osc)=>{let k=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));for(let i=0;i<60&&1.05/(luz(k)+.05)<(o?3.4:4.5);i++)k=k.map(x=>x*.95);for(let i=0;i<60&&o&&(luz(k)+.05)/.0605<3.5;i++)k=k.map(x=>x+(255-x)*.05);return '#'+k.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('')};
+const ve=()=>{const f=F[v],h=$('sale');h.className='sale'+(osc?' osc':'')+(v==='p'&&edi?' edi':'');p.style.fontFamily='"'+f.nom+(osc?' Oscura':'')+'"';p.style.color=legible(color);$('ajuste').hidden=v!=='p'||legible(color)===color;h.style.setProperty('--papel',f.papel[+osc]);$('edi').hidden=$('lcol').hidden=v!=='p';$('edi').setAttribute('aria-pressed',edi);$('osc').setAttribute('aria-pressed',osc)};
+t.oninput=()=>{frena();anota();pinta();marca()};
+$('edi').onclick=()=>{edi=!edi;ve()};$('osc').onclick=()=>{osc=!osc;ve()};$('color').oninput=e=>{color=e.target.value;ve();$('cod').textContent=ejemplo()};
+$('saca').onclick=()=>$('saca').setAttribute('aria-pressed',p.classList.toggle('crudo'));
+$('arma').onclick=()=>{if(reloj){t.value=texto[v];pinta();return frena()}
+const todo=texto[v]=t.value.trim()?t.value:F[v].ej[0][1],lento=quieto.matches;let i=0;p.style.minHeight=p.offsetHeight+'px';$('arma').textContent='Frenar';t.readOnly=true;
+const paso=()=>{i=lento?(todo.indexOf('\n',i+1)+1||todo.length+1)-1:i+2;if(i>=todo.length){t.value=todo;pinta();marca();return frena()}t.value=todo.slice(0,i);t.scrollTop=t.scrollHeight;pinta();reloj=setTimeout(paso,lento?500:24)};paso()};
+
+// diccionario: suma el renglón al texto; en un flow, antes del «fin»
+const suma=x=>{if(reloj)$('arma').click();const u=t.value.replace(/\n+$/,''),l=u?u.split('\n'):[];const j=v==='f'&&/^\s*fin\s*$/i.test(l.at(-1)||'')?l.length-1:l.length;l.splice(j,0,x);t.value=l.join('\n');anota();pinta();marca();const a=t.value.split('\n').slice(0,j).join('\n').length+(j?1:0);$('prueba').scrollIntoView({behavior:quieto.matches?'auto':'smooth'});t.focus({preventScroll:true});t.setSelectionRange(a,a+x.length);t.scrollTop=t.scrollHeight};
+const dicc=()=>{const f=F[v];$('dic-p').textContent=f.dicp;$('dic').replaceChildren(...f.dic.map(x=>{const b=document.createElement('button'),c=document.createElement('code'),q=document.createElement('span'),s=document.createElement('span');b.setAttribute('aria-label','Sumar a tu texto: '+x);c.textContent=x;q.className='v';q.setAttribute('aria-hidden','true');for(const k of ['w','ph','pd'])q.style.setProperty('--'+k,k==='pd'&&/^@.*\|/.test(x)?.8:f[k]);q.style.setProperty('--papel',f.papel[0]);s.style.fontFamily='"'+f.nom+'"';s.textContent=x;q.append(s);b.append(c,q);b.onclick=()=>suma(x);return b}))};
+
+// familia: el ícono de cada fuente a 190 px. x,y,l: lugar y lado del dibujo, en px a 16
+const G={p:['# Oportunidad:',20,9,34,'border-radius:28px'],s:['@Maqueta | 10:42',0,2,36,'border-radius:42px'],f:['decisión:',277,9,46,'clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)']};
+$('letras').innerHTML=['p','s','f'].map(k=>{const [x,a,b,l,c]=G[k],z=190/l,m=N[k];return '<div><div class="una" aria-hidden="true"><span style="width:190px;height:190px;'+c+'"><b style="font-family:\''+F[k].nom+'\';font-size:'+16*z+'px;left:'+-a*z+'px;top:'+-b*z+'px">'+x+'</b></span></div><h3>'+F[k].nom+'</h3><dl>'+[[mil(m.glifos),'letras y piezas'],[mil(m.pasadas),'pasadas de reglas'],[Math.round(m.peso/1024)+' KB','pesa el archivo'],['0','líneas de JavaScript']].map(([a,b])=>'<div><dd>'+a+'</dd><dt>'+b+'</dt></div>').join('')+'</dl></div>'}).join('');
+
+// uso
+const ejemplo=()=>{const f=F[v],c=f.arch.replace('Maqueta','').toLowerCase();return '<meta charset="utf-8">\n<style>\n@font-face {\n  font-family: "'+f.nom+'";\n  src: url('+f.arch+'.woff2) format("woff2");\n}\n.'+c+' {\n  font: 16px "'+f.nom+'";\n  white-space: pre;'+(v==='p'?'\n  color: '+legible(color,false)+';':'')+'\n}\n</style>\n\n<pre class="'+c+'">\n'+f.hero.split('\n').slice(0,v==='f'?99:6).join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'\n</pre>'};
+const usa=()=>{const f=F[v];$('uso-p').innerHTML='Poné <code>'+f.arch+'.woff2</code> al lado de tu página, usala en un <code>&lt;pre&gt;</code> y escribí adentro.';
+$('uso').innerHTML=['A 16 px, la hoja mide '+f.px+' px de ancho y cada renglón, '+(f.r*16)+' px de alto.',...f.uso,'La versión oscura es otro archivo: <code>'+f.arch+'-oscura.woff2</code>.'].map(x=>'<li>'+x+'</li>').join('');
+$('cod').textContent=ejemplo();$('copia').textContent='Copiar';$('aviso').hidden=true;
+$('lim').innerHTML=[...f.lim,'Un nombre que no entra en su lugar se corta.','Un emoji común o una letra de otro alfabeto corta el renglón.','Cada renglón se dibuja solo: no sabe qué dice el de arriba.'].map(x=>'<li>'+x+'</li>').join('');
+$('como').textContent=f.nom+' lo hace en '+mil(N[v].pasadas)+' pasadas: reconoce el signo, cuenta las columnas, elige la pieza y lleva cada letra a su lugar.'};
+$('copia').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(ejemplo())}catch{const s=getSelection(),r=document.createRange();r.selectNodeContents($('cod'));s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}$('copia').textContent=ok?'Copiado':'Quedó marcado: copialo'};
+// los archivos ya están adentro de la página, en los @font-face
+const archivo=nom=>{for(const r of document.styleSheets[0].cssRules)if(r.style?.fontFamily?.replace(/["']/g,'')===nom){const b=atob(r.style.getPropertyValue('src').match(/base64,([^"')]+)/)[1]);return Uint8Array.from(b,c=>c.charCodeAt(0))}};
+const guarda=(nombre,datos)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([datos],{type:'font/woff2'}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+const baja=async o=>{const f=F[v],m=$('aviso');m.hidden=true;try{await guarda(f.arch+(o?'-oscura':'')+'.woff2',archivo(f.nom+(o?' Oscura':'')))}catch{m.textContent='No se pudo bajar desde acá.';m.hidden=false}};
+$('b1').onclick=()=>baja(0);$('b2').onclick=()=>baja(1);
+
+const va=(k,mueve)=>{if(reloj)frena();v=k;[...$('fam').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));portada();mueve?entra():pon(F[v].y);
+$('sale').style.setProperty('--w',F[k].w);$('sale').style.setProperty('--ph',F[k].ph||0);$('sale').style.setProperty('--pv',F[k].pv);
+$('ej').replaceChildren(...[...F[k].ej,['Mi texto']].map(([a,x])=>{const b=document.createElement('button');b.textContent=a;if(!x)b.id='mio';b.onclick=()=>{frena();texto[v]=t.value=x||mio[v];t.scrollTop=0;pinta();marca()};return b}));
+t.value=texto[k];t.scrollTop=0;ve();pinta();marca();dicc();usa()};
+const RUTA={'#pantalla':'p','#chat':'s','#flow':'f'};
+[...$('fam').children].forEach(b=>b.onclick=()=>{va(b.dataset.v,true);try{history.replaceState(null,'','#'+Object.keys(RUTA).find(r=>RUTA[r]===v).slice(1))}catch{}});
+addEventListener('hashchange',()=>{const k=RUTA[location.hash];if(k&&k!==v)va(k,true)});
+const arranca=()=>{va(RUTA[location.hash]||'p');pon(0);Promise.race([document.fonts.load('16px "'+F[v].nom+'"'),new Promise(r=>setTimeout(r,1500))]).then(()=>lleva(F[v].y,1300));
+for(const f of Object.values(F))document.fonts.load('16px "'+f.nom+' Oscura"')};
+arranca();
+}
+</script></body></html>

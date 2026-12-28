@@ -1,0 +1,44 @@
+{
+ "p": [
+  [
+   "Cuenta",
+   "# Cuenta: Panadería Sol [Editar] [Borrar]\n> Prospecto > Calificado > *Propuesta > Ganada\n~ *Detalles ~ Relacionado ~ Actividad\n## Datos de la cuenta\nNombre*: Panadería Sol | Teléfono: 11 5555 0101\nRubro: <Gastronomía> | Dueño: @Ana Pérez\nActiva: [x] | Acepta mails: [ ]\nCondición de pago*: | Límite de crédito:\n[Guardar] [Cancelar]"
+  ],
+  [
+   "Oportunidad",
+   "# Oportunidad: Renovación 2027 [Editar]\n> Nueva > Cotizada > *En negociación > Ganada > Perdida\n## Datos de la oportunidad\nNombre*: Renovación 2027 | Cuenta*: @Panadería Sol\nMonto: $ 1.200.000 | Fecha de cierre*: 15/02/2027 | Probabilidad: 60 %\nPróximo paso: Mandar la propuesta corregida\n## Productos\n|| Producto | Cantidad | Precio\n| Horno a gas | 2 | $ 450.000\n| Instalación | 1 | $ 300.000"
+  ],
+  [
+   "Caso",
+   "# Caso: 00001234 [Tomar] [Escalar]\n> *Nuevo > En curso > Esperando al cliente > Cerrado\n## Datos del caso\nAsunto*: No llega el pedido | Prioridad*: <Alta>\nCliente: @Ana Pérez | Origen: <WhatsApp>\nUrgente: [x] | Reabierto: [ ]\nMotivo*:\n[Guardar] [Cancelar]"
+  ]
+ ],
+ "s": [
+  [
+   "Aviso",
+   "@Avisos de soporte | 10:42\n# :alerta: Pedido demorado\nEl pedido de *Panadería Sol* sale _mañana a la tarde_.\nLo sigue @Ana en #entregas, caso `00001234`.\n| Cliente: Panadería Sol | Prioridad: Alta\n- Avisar al cliente\n- Confirmar el *nuevo horario*\n> No puedo abrir sin el horno.\n---\n[*Tomar el caso] [Ver en Salesforce] [!Cancelar]\n~ :reloj: Enviado por el flow Avisos de entrega\n+ :ojos: 3 :check: 1 :corazon: 12"
+  ],
+  [
+   "Aprobación",
+   "@Aprobaciones | 09:15\n# Descuento para aprobar\n*Luis Gómez* pide un descuento en `OPP-0042`.\n| Cliente: Panadería Sol | Descuento: 18 %\n| Monto: $ 1.200.000 | Vence: hoy a las 18\n> El cliente firma hoy si llegamos a ese precio.\n[*Aprobar] [Pedir datos] [!Rechazar]\n~ :reloj: Si nadie responde, sube al gerente"
+  ],
+  [
+   "Resumen",
+   "@Resumen del día | 18:00\n# :fiesta: Cerramos 3 oportunidades\n- *Panadería Sol*: renovación anual\n- *Obra Norte*: ampliación, la sigue @Luis\n- *Taller Díaz*: primera compra\n---\n:alerta: Hay 2 casos sin dueño en #soporte\n[Ver los casos]\n+ :fuego: 8 :corazon: 5 :check: 2"
+  ]
+ ],
+ "f": [
+  [
+   "Caso urgente",
+   "inicio: Se crea un caso\nbuscar: La cuenta del cliente\ndecisión: ¿Es urgente?\n- Sí | No\ncorreo: Avisar al gerente | asignar: Prioridad normal\ncrear: Tarea para hoy |\n+ | +\nactualizar: El caso\nfin"
+  ],
+  [
+   "Alta de cliente",
+   "inicio: Botón «Nuevo cliente»\npantalla: Datos del cliente\nbuscar: Si ya existe\ndecisión: ¿Qué encontró?\n- Ya existe | Es nuevo | CUIT inválido\npantalla: Mostrar la cuenta | crear: La cuenta | pantalla: Explicar el error\nactualizar: Teléfono | subflow: Validar CUIT | fin\n+ | + | .\ncorreo: Bienvenida\nfin"
+  ],
+  [
+   "Recordatorio",
+   "inicio: Todos los días a las 9\nbuscar: Presupuestos sin respuesta\nbucle: Por cada presupuesto\ndecisión: ¿Cuántos días pasaron?\n- 3 | 7 | 15 | Otro\ncorreo: Recordar | acción: Avisar | borrar: Reserva |\n+ | + | + | +\nfin"
+  ]
+ ]
+}
