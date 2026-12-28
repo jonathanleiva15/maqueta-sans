@@ -39,7 +39,7 @@ Rubro: &lt;Gastronomía> | Dueño: @Ana Pérez
 | Fuente | Dibuja | La hoja a 16 px | Archivo |
 | --- | --- | --- | --- |
 | Maqueta Pantalla | Una pantalla de registro de Salesforce | 720 px de ancho, 48 px por renglón | 64 KB |
-| Maqueta Chat | Un mensaje de chat, al estilo de Slack | 600 px de ancho, 26 px por renglón | 95 KB |
+| Maqueta Chat | Un mensaje de chat, al estilo de Slack | 600 px de ancho, 26 px por renglón | 96 KB |
 | Maqueta Flow | Un flow, al estilo de Flow Builder | 720 px de ancho, 64 px por renglón | 28 KB |
 
 La versión oscura de cada una es otro archivo, `-oscura.woff2`. Para probarlas sin escribir código, bajá

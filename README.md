@@ -39,7 +39,7 @@ Industry: &lt;Food> | Owner: @Ana Pérez
 | Font | Draws | Sheet at 16 px | File |
 | --- | --- | --- | --- |
 | Maqueta Pantalla | A Salesforce record page | 720 px wide, 48 px per line | 64 KB |
-| Maqueta Chat | A chat message, Slack style | 600 px wide, 26 px per line | 95 KB |
+| Maqueta Chat | A chat message, Slack style | 600 px wide, 26 px per line | 96 KB |
 | Maqueta Flow | A flow, Flow Builder style | 720 px wide, 64 px per line | 28 KB |
 
 The dark version of each one is a separate file, `-oscura.woff2`. To try them without writing any code, download
